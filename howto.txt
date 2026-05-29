@@ -1,0 +1,125 @@
+**VORT MAILER**
+
+- **TELA3 IP **
+```bash
+curl ifconfig.me
+```
+
+```bash
+sudo apt-get update
+```
+
+```bash
+git clone https://github.com/vortexvot/vort.git   withdkim
+git clone https://github.com/vortexvot/vort.git   withoutdkim
+git clone https://github.com/vortexvox/vort.git    pdf auto generate
+```
+git clone https://github.com/beautifulhomes1601-commits/vort
+
+
+
+- **RUN INSTALLER**t
+```bash
+cd vort
+sudo chmod +x vort_setup_mailer.sh
+sudo ./vort_setup_mailer.sh
+sudo chown $USER:$USER *
+```
+
+
+- **TEST DELEVRY  **
+```bash
+echo "Test email" | mail -s "Test" -a "From: user@shrisaisamarth.in" test-kla6i4et9@srv1.mail-tester.com
+```
+
+- **TLE9 SEND  **
+```bash
+sudo chmod +x send.sh
+sudo ./send.sh
+
+sudo nano filename
+cd 
+ls
+----------------------------------------------------------------------------------
+THEN FOLLOW THIS PROCESS BELOW TO MAKE IT ENTER WEBMAILS AND OTHE MAILS
+----------------------------------------------------------------------------------
+
+📌 STEP 1: Set Up DNS Records (cPanel)
+1. Add an A Record for Your Mail Server
+Go to cPanel → DNS Zone Editor → Add:
+
+Type: A
+
+Name: bulkmail.yourpiclaim.com
+
+TTL: 14400
+
+Address: 35.233.78.146 (your Google Cloud IP)
+
+2. Add SPF Record (Critical for Gmail/Yahoo)
+Type: TXT
+
+Name: @
+
+TTL: 14400
+
+Value:
+
+v=spf1 ip4:178.255.126.154 a mx include:_spf.google.com ~all
+
+v=spf1 ip4:178.255.126.154 a mx ~all
+
+3. (Optional) Add a Fake MX Record
+Type: MX
+
+Name: @
+
+Priority: 10
+
+Destination: bulkmail.yourpiclaim.com
+
+
+FOR DKIM
+cd vort
+sudo chmod +x vort_setup_mailer_dkim.sh
+sudo ./vort_setup_mailer_dkim.sh
+sudo chown $USER:$USER *
+sudo cat /etc/opendkim/keys/shrisaisamarth.in/bulkmail.txt
+
+➕ ADD TXT Record to Cpanel
+Type  TXT
+Name  bulkmail._domainkey.pihurt.com
+TTL  14400
+TXT Value  v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEF
+
+
+----------------------------------------------------------------------------------
+THEN FOLLOW THIS PROCESS BELOW TO MAKE IT ENTER WEBMAILS AND OTHE MAILS
+----------------------------------------------------------------------------------
+ vortexvut, [7/10/2025 2:25 PM]
+dkim._domainkey.mail1.pihurt.com.
+
+vortexvut, [7/10/2025 2:27 PM]
+find / -name dkim.pem
+cd /etc/pmta/
+openssl genrsa -out dkim.pem 1024
+openssl rsa -in dkim.pem -pubout -out dkim.public.key
+cat dkim.public.key
+
+Host: dkim._domainkey.mail1.pihurt.com
+TXT Value : "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQ
+
+v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDfZ4DyOgVO7K+45Dbu0+LZmMdRsVE4e6vR3DREz/5XCYTOvOxp1j15e6YVRPeiBUtXEpUr+S5peaguC9e6xTbK8gy3Pfkf4fdJtAc1FHT3uyrhtPa5nEUFwvaxsX60PMymje+9kPFsub7JU8SzFpIgURy/4Biif53y+hDkmbnyWwIDAQAB
+
+-----------------
+CHECK SETUPS
+-----------------
+- sudo nano /etc/postfix/generic
+- sudo nano /etc/postfix/main.cf
+- sudo service postfix restart
+- sudo apt-get install parallel base64 -y
+- sudo apt-get install html2text -y
+
+-RUN-: sudo postmap /etc/postfix/generic
+-RUN-: sudo postconf -e "smtp_generic_maps = hash:/etc/postfix/generic"
+-RUN-: sudo service postfix restart
